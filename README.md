@@ -1,6 +1,8 @@
 ## CS260 Lab 2: Modeling Climate Change
 
-Name:
+Name 1:
+
+Name 2:
 
 Number of Late Days Using for this lab:
 
@@ -15,8 +17,6 @@ Part 3: Describe what you observe. Based on these visualizations, which model do
 Part 4: Describe the pattern you observe (in the polynomial models). Based on these preliminary visualizations, which model would you choose and why?
 
 Looking at the elbow plot, which degree would you choose? Explain your answer.
-
-
 
 ---
 
@@ -60,3 +60,4 @@ deg_9_coef = [6.455577860121968, -214.55025432038786, 3518.6484115354933, -28016
 
 deg_10_coef = [5.571266255808752, -173.07147738443035, 2771.613686468927, -21023.423222254118, 87668.04317051847, -210606.67961073387, 280101.8712329003, -158297.13764038868, -49517.323077016044, 107648.64893355407, -38599.19918692205]
 ~~~
+
