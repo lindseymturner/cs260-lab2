@@ -57,10 +57,28 @@ def main():
         residual1.append(diff1)
         residual2.append(diff2)
         item = item + 1
-    print(len(years))
-    print(len(residual1))
     print(residual1)
     print(residual2) 
+    
+    
+    '''
+    ##Finding Best Model 
+    resi1 = []
+    resi2 = []
+    i = 0 
+    for value in x:
+        diff1 = ice_extent[i] - (190.5 - .0922*value)
+        diff2 = ice_extent[i] - (-15150.2 + 15.2834*value - 0.003852578*value*value)
+        diffwabs1 = abs(diff1)
+        diffwabs2 = abs(diff2)
+        resi1.append(diffwabs1)
+        resi2.append(diffwabs2)
+        i = i + 1
+    sum1 = sum(resi1)
+    print(sum1)
+    sum2 = sum(resi2)
+    print(sum2)
+    '''
     
     plt.scatter(years, residual1, color='pink')
     plt.xlabel('Year')
@@ -85,6 +103,7 @@ def main():
         ice_extent1.append(float(tokens[1]))
     print(years1)
     print(ice_extent1)
+    
 
     plt.scatter(years, ice_extent, color='pink')
     plt.scatter(years1, ice_extent1, color='lightgreen')
