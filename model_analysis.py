@@ -67,6 +67,7 @@ def main():
     plt.ylabel('Residual')
     plt.title('Residual Sea Ice Extent 1979-2012')
     plt.savefig('figures/part2_residuals1.pdf', format='pdf')  
+    plt.clf()
     
     plt.scatter(years, residual2, color='pink')
     plt.xlabel('Year')
