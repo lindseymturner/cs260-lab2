@@ -2,11 +2,11 @@
 [![Open in Visual Studio Code](https://classroom.github.com/assets/open-in-vscode-2e0aaae1b6195c2367325f4f02e2d04e9abb55f0b24a779b69b11b9e10269abc.svg)](https://classroom.github.com/online_ide?assignment_repo_id=20427021&assignment_repo_type=AssignmentRepo)
 ## CS260 Lab 2: Modeling Climate Change
 
-Name 1:
+Name 1: Lindsey Turner
 
-Name 2:
+Name 2: Kripa Lamichhane
 
-Number of Late Days Using for this lab:
+Number of Late Days Using for this lab: 0
 
 ---
 
@@ -29,11 +29,15 @@ assignments in the future)
 
 1. Approximately, how many hours did you take to complete this lab? (provide
   your answer as a single integer on the line below)
+- 5 hours
 
 2. How difficult did you find this lab? (1-5, with 5 being very difficult and 1
   being very easy)
+- 3
 
-3. Describe the biggest challenge you faced on this lab:
+3. Describe the biggest challenge you faced on this lab: 
+ 
+- we forgot to clear plots every single time.
 
 ---
 
