@@ -1,7 +1,7 @@
 """
 CS260 Lab 2: TODO description
-Author:
-Date:
+Author: Lindsey & Kripa
+Date: Sep 14
 """
 
 # python libraries
@@ -32,7 +32,7 @@ def main():
     plt.title('September Sea Ice Extent 1979-2012')
     plt.savefig('figures/plot_sea_ice_1979-2012.pdf', format='pdf')
 
-    x = np.linspace(1979, 2013, 5)
+    x = np.linspace(1979, 2013, 34)
     deg_1_coef = [190.5038227644984, -0.09224446142042844]
     deg_2_coef = [-15150.155305067638, 15.283380627913214, -0.0038525745647042583]
     
@@ -40,13 +40,41 @@ def main():
     y_deg_2 = -15150.2 + 15.2834*x - 0.003852578*x*x
     my_line1 = plt.plot(x, y_deg_1, label='y = 190.5 - .0922x')
     my_line2 = plt.plot(x, y_deg_2, label='y = -15150.2 + 15.2834x - 0.003852578x²')
+    plt.legend()
     plt.savefig('figures/part2_deg1&2.pdf', format='pdf')
     my_line1[0].remove()
     my_line2[0].remove()
     
     plt.clf()
 
-
+    #residual for y_deg_1
+    residual1 = []
+    residual2 = []
+    item = 0 
+    for value in x:
+        diff1 = ice_extent[item] - (190.5 - .0922*value)
+        diff2 = ice_extent[item] - (-15150.2 + 15.2834*value - 0.003852578*value*value)
+        residual1.append(diff1)
+        residual2.append(diff2)
+        item = item + 1
+    print(len(years))
+    print(len(residual1))
+    print(residual1)
+    print(residual2) 
+    
+    plt.scatter(years, residual1, color='pink')
+    plt.xlabel('Year')
+    plt.ylabel('Residual')
+    plt.title('Residual Sea Ice Extent 1979-2012')
+    plt.savefig('figures/part2_residuals1.pdf', format='pdf')  
+    
+    plt.scatter(years, residual2, color='pink')
+    plt.xlabel('Year')
+    plt.ylabel('Residual')
+    plt.title('Residual Sea Ice Extent 1979-2012')
+    plt.savefig('figures/part2_residuals2.pdf', format='pdf')  
+        
+    
 
 
 ################################################################################
