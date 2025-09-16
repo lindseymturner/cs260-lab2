@@ -20,6 +20,11 @@ Part 4: Describe the pattern you observe (in the polynomial models). Based on th
 
 Looking at the elbow plot, which degree would you choose? Explain your answer.
 
+
+
+
+MORE: we tried sorting x values because we didn't know if that's what was asked. If we didn't sort then we would have made scatterplot of those values as they look bad in graph. 
+
 ---
 
 ### Lab Questionnaire
