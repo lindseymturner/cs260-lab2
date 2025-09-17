@@ -14,13 +14,38 @@ Number of Late Days Using for this lab: 0
 
 Part 2: Describe the patterns you see in the residuals. Based on these patterns, which model do you think is a better fit for this data?
 
+The residuals for the linear model (Model 1) show a curved pattern, with mostly negative residuals early on, positive values in the middle years, and negative again near the end. This indicates that Model 1 is underfitting the data and is not capturing the overall trend.
+The residuals for the quadratic model (Model 2) are more randomly scattered around zero with no clear pattern, which suggests the model fits the data more accurately.
+This is supported by the total absolute residuals: Model 1 had a sum of 15.12 while Model 2 had a smaller sum of 12.77. Therefore, Model 2 is the better fit for this dataset.
+
+
 Part 3: Describe what you observe. Based on these visualizations, which model do you think is a better fit? How would you advise governments who are trying to make policy decisions based on this type of model fitting process?
 
+The linear model (y = 190.5 − 0.0922x) fits the overall downward trend in September sea ice extent from 1979–2020. It aligns well with both the earlier training points (pink, 1979–2012) and the actual observed points from 2013–2020 (green).
+
+The quadratic model (y = -15150.2 + 15.2834x − 0.003852578x²) fits the earlier data but curves down too steeply, falling well below the actual green points. This shows it overfits the older data and fails to generalize to the more recent observations.
+
+Therefore, the linear model is the better fit because it accurately captures both past and recent data.
+
+Policy Implications:
+
+Governments making policy decisions based on these models should:
+
+- Prefer simpler models (like the linear one) that are consistent with current observed trends.
+
+- Be cautious with overly complex models (like the quadratic here) that look accurate on older data but fail on newer data.
+
+- Continuously validate models with the most recent data before using them for projections or policy decisions.
+
+
 Part 4: Describe the pattern you observe (in the polynomial models). Based on these preliminary visualizations, which model would you choose and why?
+As the polynomial degree increases, the models fit the training data more closely. The degree 1 model underfits and misses the curvature. Degrees 3, 5, and 6 fit the main pattern well, capturing the rise and fall of the data without adding too many unnecessary oscillations. The degree 9 model fits nearly every point exactly but shows sharp, unrealistic wiggles, which indicates overfitting. We would choose the degree 6 model.
 
 Looking at the elbow plot, which degree would you choose? Explain your answer.
 
+In the elbow plot of RSS vs polynomial degree, the residual sum of squares drops steeply between degrees 0 and 3, then plateaus after degree 3. This means increasing complexity beyond degree 3 does not meaningfully reduce error.
 
+Based on this, we would choose degree 3 as the best model: it balances accuracy with simplicity and avoids overfitting while still capturing the key trend in the data.
 
 
 MORE: we tried sorting x values because we didn't know if that's what was asked. If we didn't sort then we would have made scatterplot of those values as they look bad in graph. 

@@ -82,21 +82,24 @@ def main():
         resi2.append(diffwabs2)
         i = i + 1
     sum1 = sum(resi1)
+    print("sum 1: \n")
     print(sum1)
     sum2 = sum(resi2)
+    print("sum 2 \n")
     print(sum2)
     '''
     
+    
     plt.scatter(years, residual1, color='pink')
     plt.xlabel('Year')
-    plt.ylabel('Residual')
+    plt.ylabel('Residual 1')
     plt.title('Residual Sea Ice Extent 1979-2012')
     plt.savefig('figures/part2_residuals1.pdf', format='pdf')  
     plt.clf()
     
     plt.scatter(years, residual2, color='pink')
     plt.xlabel('Year')
-    plt.ylabel('Residual')
+    plt.ylabel('Residual 2')
     plt.title('Residual Sea Ice Extent 1979-2012')
     plt.savefig('figures/part2_residuals2.pdf', format='pdf')  
     plt.clf()
@@ -146,7 +149,7 @@ def main():
     ################################################################################
     # Part - 4
     ################################################################################
-    #loding data
+    #loading data
     y_axis = []
     x_axis = []
     regression_train = open('data/regression_train.csv', 'r')
