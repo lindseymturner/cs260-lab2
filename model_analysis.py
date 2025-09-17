@@ -1,5 +1,5 @@
 """
-CS260 Lab 2: TODO description
+CS260 Lab 2: In this lab, we'll evaluate different models on the same dataset and assess the tradeoffs that arise with increased model complexity
 Author: Lindsey & Kripa
 Date: Sep 14
 """
@@ -14,7 +14,6 @@ import sys
 ################################################################################
 
 def main():
-    # TODO
     
     
     ################################################################################
@@ -23,6 +22,7 @@ def main():
     years = []
     ice_extent = []
     sea_ice_1979_2012 = open('data/sea_ice_1979-2012.csv', 'r')
+    #function to read file and seperate value for calculation
     for line in sea_ice_1979_2012:
         tokens = line.split(',')
         years.append(int(tokens[0]))
@@ -30,6 +30,7 @@ def main():
     print(years)
     print(ice_extent)
     
+    #plotting figure for real values in datasets
     plt.scatter(years, ice_extent, color='pink')
     plt.ylim(bottom=0)
     plt.xlabel('Year')
@@ -37,31 +38,36 @@ def main():
     plt.title('September Sea Ice Extent 1979-2012')
     plt.savefig('figures/plot_sea_ice_1979-2012.pdf', format='pdf') 
 
-    x = np.linspace(1979, 2013, 34)
+    #creating predicted value as line 
+    x = np.linspace(1979, 2013, 34) 
     deg_1_coef = [190.5038227644984, -0.09224446142042844]
     deg_2_coef = [-15150.155305067638, 15.283380627913214, -0.0038525745647042583]
     
+    
+    #calculating coefficient for the x-value
     y_deg_1 = 190.5 - .0922*x
     y_deg_2 = -15150.2 + 15.2834*x - 0.003852578*x*x
     my_line1 = plt.plot(x, y_deg_1, label='y = 190.5 - .0922x')
     my_line2 = plt.plot(x, y_deg_2, label='y = -15150.2 + 15.2834x - 0.003852578x²')
     plt.legend()
-    plt.savefig('figures/part2_deg1&2.pdf', format='pdf')
+    plt.savefig('figures/part2_deg1&2.pdf', format='pdf') #saving figure
     my_line1[0].remove()
     my_line2[0].remove()
-    
     plt.clf()
 
     ################################################################################
     # Part - 2
     ################################################################################
+    #creating residual array to store residuals of each value
     residual1 = []
     residual2 = []
     item = 0 
+    
+    #function to calculate residual for each value
     for value in x:
         diff1 = ice_extent[item] - (190.5 - .0922*value)
         diff2 = ice_extent[item] - (-15150.2 + 15.2834*value - 0.003852578*value*value)
-        residual1.append(diff1)
+        residual1.append(diff1) #storing each residual in the array
         residual2.append(diff2)
         item = item + 1
     print(residual1)
@@ -89,7 +95,7 @@ def main():
     print(sum2)
     '''
     
-    
+    #plotting first set of residual
     plt.scatter(years, residual1, color='pink')
     plt.xlabel('Year')
     plt.ylabel('Residual 1')
@@ -97,6 +103,8 @@ def main():
     plt.savefig('figures/part2_residuals1.pdf', format='pdf')  
     plt.clf()
     
+    
+    #plotting second set of residual
     plt.scatter(years, residual2, color='pink')
     plt.xlabel('Year')
     plt.ylabel('Residual 2')
@@ -108,9 +116,11 @@ def main():
     # Part - 3
     ################################################################################
     
+    #reading data from 2013 - 2020's dataset
     years1 = []
     ice_extent1 = []
     sea_ice_2013_2020 = open('data/sea_ice_2013-2020.csv', 'r')
+    #reading and storing data in array
     for line in sea_ice_2013_2020:
         tokens = line.split(',')
         years1.append(int(tokens[0]))
@@ -118,7 +128,7 @@ def main():
     print(years1)
     print(ice_extent1)
     
-
+    #plotting all data points from 1979 to 2020 in one figure
     plt.scatter(years, ice_extent, color='pink')
     plt.scatter(years1, ice_extent1, color='lightgreen')
     plt.ylim(bottom=0)
@@ -127,17 +137,19 @@ def main():
     plt.title('September Sea Ice Extent 1979-2020')
     plt.savefig('figures/plot_sea_ice_1979-2020.pdf', format='pdf') 
     
+    #creating predicted values
     x = np.linspace(1979, 2020, 42)
     deg_1_coef = [190.5038227644984, -0.09224446142042844]
     deg_2_coef = [-15150.155305067638, 15.283380627913214, -0.0038525745647042583]
     
+    #coffecient of degree 1 for x-values
     y_deg_1 = 190.5 - .0922*x
     my_line1 = plt.plot(x, y_deg_1, label='y = 190.5 - .0922x')
     plt.legend()
     plt.savefig('figures/part3_pred1.pdf', format='pdf')
     my_line1[0].remove()    
     
-    
+    #coffecient of degree 2 for x-values
     y_deg_2 = -15150.2 + 15.2834*x - 0.003852578*x*x  
     my_line2 = plt.plot(x, y_deg_2, label='y = -15150.2 + 15.2834x - 0.003852578x²')
     plt.legend()
@@ -230,18 +242,13 @@ def main():
     plt.xticks(degs)  # this one get or set the current tick locations and labels of the x-axis
     plt.legend()
     plt.savefig('figures/part4_elbow.pdf')
-    plt.show()
-
-    
-    
+    plt.show()  
     
     
 
 ################################################################################
 # HELPER FUNCTIONS
 ################################################################################
-
-# TODO add
 
 if __name__ == "__main__":
     main()
